@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { request } from "../api.js";
 import { Empty, HowTo, Notice, PageHead } from "../components/ui.jsx";
 
-export default function Analytics({ token }) {
+export default function Analytics({ token, user }) {
   const today = new Date().toISOString().slice(0, 10);
   const [start, setStart] = useState("");
   const [end, setEnd] = useState("");
@@ -45,7 +45,7 @@ export default function Analytics({ token }) {
 
   return (
     <>
-      <PageHead title="Analytics">Counts for your clinic only. Diagnoses are counted from notes that have been extracted, so extract a few notes first.</PageHead>
+      <PageHead title="Analytics">{user.role === "super_admin" ? "Aggregate counts across all clinics; patient-level records are not shown." : "Counts for your clinic only."} Diagnoses are counted from notes that have been extracted, so extract a few notes first.</PageHead>
       <form className="range" onSubmit={(e) => { e.preventDefault(); load(); }}>
         <label>
           From

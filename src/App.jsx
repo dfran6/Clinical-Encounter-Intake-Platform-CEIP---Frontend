@@ -91,7 +91,8 @@ export default function App() {
 
   const canReadClinic = CLINIC_READERS.includes(user.role);
   const links = [
-    ...(canReadClinic ? [{ id: "workspace", label: "Clinical workspace" }, { id: "analytics", label: "Analytics" }] : []),
+    ...(canReadClinic ? [{ id: "workspace", label: "Clinical workspace" }] : []),
+    ...((canReadClinic || user.role === "super_admin") ? [{ id: "analytics", label: "Analytics" }] : []),
     ...(user.role === "super_admin" ? [{ id: "admin", label: "Clinics" }] : []),
     ...(user.role === "records_admin" ? [{ id: "team", label: "Staff" }] : []),
     ...(["records_admin", "auditor", "super_admin"].includes(user.role) ? [{ id: "audit", label: "Audit trail" }] : []),
@@ -120,7 +121,7 @@ export default function App() {
       <main id="content" className="app__content">
         <Notice onClose={() => setError("")}>{error}</Notice>
         {currentPage === "workspace" && <Workspace token={token} user={user} setError={setError} />}
-        {currentPage === "analytics" && <Analytics token={token} />}
+        {currentPage === "analytics" && <Analytics token={token} user={user} />}
         {currentPage === "admin" && <TenantAdmin token={token} />}
         {currentPage === "team" && <StaffAdmin token={token} />}
         {currentPage === "audit" && <Audit token={token} user={user} />}

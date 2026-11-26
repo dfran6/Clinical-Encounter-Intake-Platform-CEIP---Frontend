@@ -179,6 +179,7 @@ textarea.paper { min-height: calc(var(--lh) * 5); resize: vertical; margin-top: 
 .lp-try__grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 5rem; align-items: start; }
 .lp-footer { padding: 2.5rem 0 3.5rem; border-top: 1px solid var(--rule); color: var(--muted); }
 .lp-footer p { margin-top: 0.75rem; max-width: 70ch; font-size: var(--step--1); }
+.lp-footer__github a { font-weight: 600; text-underline-offset: 0.15em; }
 
 /* ---------- Sign in ---------- */
 .login__grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); min-height: calc(100vh - 2.2rem); }

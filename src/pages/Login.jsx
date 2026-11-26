@@ -18,6 +18,7 @@ const WHICH_ACCOUNT = [
   ["Auditor", "Read records and review who accessed what."],
   ["Records admin", "Invite staff to a clinic and review its audit trail."],
   ["Platform admin", "Create clinics. Has no access to patient records."],
+  ["Compare clinics", "Try both clinicians: Northside and Lakeview each see only their own clinic's patients."],
 ];
 
 export default function Login({ onLogin, onBack, notice }) {
@@ -72,7 +73,7 @@ export default function Login({ onLogin, onBack, notice }) {
                 <div>
                   {demoAccounts.map((account) => (
                     <button type="button" className="btn btn--ghost btn--small" key={account.label} onClick={() => { setEmail(account.email); setPassword(account.password); setError(""); }}>
-                      Fill in {account.label.toLowerCase()} login
+                      Fill in {account.label} login
                     </button>
                   ))}
                 </div>

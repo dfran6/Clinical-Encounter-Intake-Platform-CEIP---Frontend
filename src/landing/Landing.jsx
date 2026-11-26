@@ -266,6 +266,7 @@ export default function Landing({ onSignIn }) {
         <div className="lp-wrap">
           <Wordmark />
           <p>Created by Awulor Chukwudi Francis. Synthetic data only. Extracted fields are candidates for human review and must not guide patient care.</p>
+          <p className="lp-footer__github">For more details on the backend and its implementation, visit the <a href="https://github.com/dfran6/Clinical-Encounter-Intake-Platform-CEIP---Backend" target="_blank" rel="noreferrer">GitHub repository</a>. If you find the work useful, please consider giving it a star.</p>
         </div>
       </footer>
     </div>
